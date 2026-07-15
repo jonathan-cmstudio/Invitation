@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d1713" />
+  <meta name="description" content="Let's Dine — Nico's Birthday Celebration Edition at The Capital Mbombela on 23 October 2026." />
+  <title>Let's Dine | Nico's Birthday Celebration Edition</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --espresso:#1d1713;
+      --espresso-2:#2b211b;
+      --champagne:#c9a66b;
+      --champagne-soft:#efe3cf;
+      --cream:#fbf7f1;
+      --pearl:#fffdf9;
+      --sage:#6f7d6a;
+      --ink:#2b2521;
+      --muted:#756d67;
+      --line:#e8ddd0;
+      --success:#356b4c;
+      --shadow:0 24px 70px rgba(45,31,23,.12);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"DM Sans",sans-serif;
+      color:var(--ink);
+      background:var(--pearl);
+      overflow-x:hidden;
+    }
+
+    body.menu-open{overflow:hidden}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    img{max-width:100%;display:block}
+
+    .container{
+      width:min(1180px,calc(100% - 34px));
+      margin:auto;
+    }
+
+    .top-note{
+      padding:11px 18px;
+      text-align:center;
+      background:var(--espresso);
+      color:#fff;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:var(--pearl);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      min-height:80px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:13px;
+      color:var(--espresso);
+      font-weight:700;
+    }
+
+    .brand-mark{
+      width:48px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      color:#fff;
+      background:var(--espresso);
+      font-family:"Playfair Display",serif;
+      font-size:20px;
+      box-shadow:0 8px 18px rgba(29,23,19,.18);
+    }
+
+    .brand-copy strong{
+      display:block;
+      font-size:15px;
+      letter-spacing:.2px;
+    }
+
+    .brand-copy span{
+      display:block;
+      margin-top:2px;
+      color:var(--champagne);
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1.7px;
+      text-transform:uppercase;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:28px;
+      color:#4d443e;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .nav-links a{transition:.2s}
+    .nav-links a:hover{color:var(--champagne)}
+
+    .btn{
+      min-height:50px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:0 22px;
+      border:1px solid transparent;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.25s ease;
+    }
+
+    .btn-primary{
+      color:#fff;
+      background:var(--espresso);
+      box-shadow:0 12px 26px rgba(29,23,19,.18);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      background:var(--espresso-2);
+    }
+
+    .btn-outline{
+      color:var(--espresso);
+      background:transparent;
+      border-color:#cdbca9;
+    }
+
+    .btn-outline:hover{
+      transform:translateY(-2px);
+      border-color:var(--espresso);
+      background:#fff;
+    }
+
+    .menu-btn{
+      width:46px;
+      height:46px;
+      border:0;
+      border-radius:50%;
+      background:var(--espresso);
+      color:#fff;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:4px;
+      cursor:pointer;
+    }
+
+    .menu-btn span{
+      width:20px;
+      height:2px;
+      background:currentColor;
+      transition:.25s;
+    }
+
+    .menu-btn.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .menu-btn.active span:nth-child(2){opacity:0}
+    .menu-btn.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:86px 0 92px;
+      background:
+        linear-gradient(90deg,#fffdf9 0%,#fffdf9 54%,#f6ede2 54%,#f6ede2 100%);
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      width:460px;
+      height:460px;
+      right:-120px;
+      top:-140px;
+      border-radius:50%;
+      background:#ead8be;
+      opacity:.55;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:420px;
+      height:420px;
+      left:-180px;
+      bottom:-240px;
+      border-radius:50%;
+      border:70px solid #f4eadf;
+    }
+
+    .hero-grid{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      align-items:center;
+      gap:70px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--sage);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:38px;
+      height:2px;
+      background:var(--champagne);
+    }
+
+    .hero h1{
+      margin:18px 0 18px;
+      color:var(--espresso);
+      font-family:"Playfair Display",serif;
+      font-size:clamp(66px,8vw,112px);
+      line-height:.86;
+      letter-spacing:-4px;
+    }
+
+    .hero h1 span{
+      display:block;
+      color:var(--champagne);
+      font-size:.53em;
+      line-height:1.1;
+      letter-spacing:-1px;
+      margin-top:18px;
+      font-weight:600;
+    }
+
+    .hero-copy{
+      max-width:650px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.8;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:30px;
+    }
+
+    .hero-meta{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:32px;
+      max-width:700px;
+    }
+
+    .meta-card{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+    }
+
+    .meta-card span{
+      display:block;
+      color:var(--champagne);
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1.3px;
+      text-transform:uppercase;
+    }
+
+    .meta-card strong{
+      display:block;
+      margin-top:7px;
+      color:var(--espresso);
+      font-size:14px;
+      line-height:1.45;
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:600px;
+      display:grid;
+      place-items:center;
+    }
+
+    .plate-ring{
+      position:absolute;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      background:#fff;
+      border:1px solid #d9c5aa;
+      box-shadow:0 30px 70px rgba(58,41,28,.12);
+    }
+
+    .plate-ring::before{
+      content:"";
+      position:absolute;
+      inset:34px;
+      border-radius:50%;
+      border:1px solid #dfcdb4;
+    }
+
+    .plate-ring::after{
+      content:"";
+      position:absolute;
+      inset:70px;
+      border-radius:50%;
+      background:var(--espresso);
+    }
+
+    .dining-card{
+      position:relative;
+      z-index:2;
+      width:min(350px,82%);
+      color:#fff;
+      text-align:center;
+    }
+
+    .dining-card .small{
+      color:#d8c7ae;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:2.2px;
+      text-transform:uppercase;
+    }
+
+    .dining-card h2{
+      margin:18px 0 12px;
+      font-family:"Playfair Display",serif;
+      font-size:58px;
+      line-height:.92;
+    }
+
+    .dining-card h2 span{
+      display:block;
+      color:var(--champagne);
+      font-style:italic;
+      font-weight:500;
+    }
+
+    .date-mark{
+      margin:24px auto;
+      width:74px;
+      height:74px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.35);
+      font-family:"Playfair Display",serif;
+      font-size:28px;
+    }
+
+    .dining-card p{
+      margin:0;
+      color:rgba(255,255,255,.68);
+      font-size:12px;
+      line-height:1.8;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+    }
+
+    .floating-label{
+      position:absolute;
+      padding:12px 16px;
+      border-radius:999px;
+      background:var(--champagne);
+      color:var(--espresso);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      box-shadow:0 12px 28px rgba(77,55,36,.15);
+      animation:float 4.5s ease-in-out infinite alternate;
+    }
+
+    .label-one{top:90px;right:10px}
+    .label-two{bottom:90px;left:5px;animation-delay:-2s}
+
+    @keyframes float{
+      from{transform:translateY(10px)}
+      to{transform:translateY(-12px)}
+    }
+
+    section{padding:100px 0}
+
+    .section-head{
+      max-width:760px;
+      margin:0 auto 48px;
+      text-align:center;
+    }
+
+    .section-label{
+      color:var(--sage);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:2.2px;
+      text-transform:uppercase;
+    }
+
+    .section-head h2,
+    .split-copy h2{
+      margin:14px 0 16px;
+      color:var(--espresso);
+      font-family:"Playfair Display",serif;
+      font-size:clamp(44px,6vw,72px);
+      line-height:.96;
+      letter-spacing:-2px;
+    }
+
+    .section-head p,
+    .split-copy p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .countdown-section{padding:0 0 100px}
+
+    .countdown{
+      display:grid;
+      grid-template-columns:1.25fr repeat(4,.7fr);
+      gap:18px;
+      align-items:center;
+      padding:34px;
+      color:#fff;
+      background:var(--espresso);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .countdown-intro h3{
+      margin-bottom:8px;
+      font-family:"Playfair Display",serif;
+      font-size:36px;
+    }
+
+    .countdown-intro p{
+      margin:0;
+      color:rgba(255,255,255,.62);
+      font-size:14px;
+    }
+
+    .time-box{
+      padding:16px 8px;
+      text-align:center;
+      border-left:1px solid rgba(255,255,255,.15);
+    }
+
+    .time-box strong{
+      display:block;
+      font-family:"Playfair Display",serif;
+      font-size:42px;
+      line-height:1;
+    }
+
+    .time-box span{
+      color:#cdbfae;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1.4px;
+      text-transform:uppercase;
+    }
+
+    .details-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .detail-card{
+      min-height:270px;
+      padding:28px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:0 16px 42px rgba(52,37,27,.07);
+      transition:.3s;
+    }
+
+    .detail-card:hover{
+      transform:translateY(-7px);
+      border-color:#d0b68f;
+      box-shadow:0 24px 52px rgba(52,37,27,.11);
+    }
+
+    .icon-box{
+      width:56px;
+      height:56px;
+      display:grid;
+      place-items:center;
+      border-radius:18px;
+      background:var(--espresso);
+      color:#fff;
+      margin-bottom:24px;
+      font-weight:700;
+    }
+
+    .detail-card h3{
+      margin-bottom:10px;
+      color:var(--espresso);
+      font-family:"Playfair Display",serif;
+      font-size:30px;
+    }
+
+    .detail-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.72;
+      font-size:14px;
+    }
+
+    .detail-tag{
+      display:inline-flex;
+      margin-top:18px;
+      padding:8px 11px;
+      border-radius:999px;
+      background:var(--cream);
+      color:var(--sage);
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .included-section{background:var(--cream)}
+
+    .split{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .included-visual{
+      min-height:560px;
+      padding:42px;
+      border-radius:32px;
+      background:var(--espresso);
+      color:#fff;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .included-visual h3{
+      margin:12px 0;
+      font-family:"Playfair Display",serif;
+      font-size:56px;
+      line-height:.95;
+    }
+
+    .included-visual h3 span{
+      color:var(--champagne);
+      font-style:italic;
+      display:block;
+    }
+
+    .included-visual p{
+      max-width:430px;
+      color:rgba(255,255,255,.65);
+      line-height:1.8;
+    }
+
+    .price-circle{
+      width:160px;
+      height:160px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.25);
+      background:#2a211b;
+      text-align:center;
+      align-self:flex-end;
+    }
+
+    .price-circle strong{
+      display:block;
+      font-family:"Playfair Display",serif;
+      font-size:46px;
+      color:var(--champagne);
+      line-height:1;
+    }
+
+    .price-circle span{
+      display:block;
+      margin-top:6px;
+      color:#d8cab9;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+    }
+
+    .included-list{
+      display:grid;
+      gap:15px;
+      margin-top:28px;
+    }
+
+    .included-item{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      padding:18px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+    }
+
+    .included-number{
+      flex:0 0 auto;
+      width:36px;
+      height:36px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:var(--champagne);
+      color:var(--espresso);
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .included-item strong{
+      display:block;
+      color:var(--espresso);
+      margin-bottom:4px;
+    }
+
+    .included-item span{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .timeline{
+      position:relative;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:27px;
+      top:10px;
+      bottom:10px;
+      width:2px;
+      background:var(--line);
+    }
+
+    .timeline-item{
+      position:relative;
+      display:grid;
+      grid-template-columns:56px 1fr;
+      gap:22px;
+      margin-bottom:22px;
+      align-items:start;
+    }
+
+    .timeline-dot{
+      position:relative;
+      z-index:2;
+      width:56px;
+      height:56px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:var(--espresso);
+      color:#fff;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .timeline-card{
+      padding:24px 26px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:#fff;
+    }
+
+    .timeline-card span{
+      color:var(--champagne);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.3px;
+      text-transform:uppercase;
+    }
+
+    .timeline-card h3{
+      margin:8px 0 7px;
+      color:var(--espresso);
+      font-family:"Playfair Display",serif;
+      font-size:28px;
+    }
+
+    .timeline-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.65;
+      font-size:14px;
+    }
+
+    .deadline-section{
+      background:var(--espresso);
+      color:#fff;
+    }
+
+    .deadline-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+    }
+
+    .deadline-card{
+      padding:34px;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:24px;
+      background:#261e19;
+    }
+
+    .deadline-card span{
+      color:var(--champagne);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    .deadline-card h3{
+      margin:14px 0 10px;
+      font-family:"Playfair Display",serif;
+      font-size:38px;
+    }
+
+    .deadline-card p{
+      margin:0;
+      color:rgba(255,255,255,.65);
+      line-height:1.75;
+    }
+
+    .rsvp-wrap{
+      display:grid;
+      grid-template-columns:.82fr 1.18fr;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      background:#fff;
+    }
+
+    .rsvp-copy{
+      padding:52px;
+      background:var(--espresso);
+      color:#fff;
+    }
+
+    .rsvp-copy h2{
+      margin:16px 0;
+      font-family:"Playfair Display",serif;
+      font-size:56px;
+      line-height:.94;
+    }
+
+    .rsvp-copy p{
+      color:rgba(255,255,255,.67);
+      line-height:1.8;
+    }
+
+    .rsvp-point{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:15px;
+      font-size:14px;
+    }
+
+    .rsvp-point span:first-child{
+      width:32px;
+      height:32px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:var(--champagne);
+      color:var(--espresso);
+      font-weight:700;
+    }
+
+    .rsvp-form{padding:48px}
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .field{display:grid;gap:8px}
+    .field.full{grid-column:1/-1}
+
+    .field label{
+      color:var(--espresso);
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .field input,.field select,.field textarea{
+      width:100%;
+      padding:14px 15px;
+      border:1px solid #d9cdbf;
+      border-radius:14px;
+      background:#fff;
+      color:var(--ink);
+      outline:none;
+      transition:.2s;
+    }
+
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:var(--champagne);
+      box-shadow:0 0 0 4px rgba(201,166,107,.12);
+    }
+
+    .field textarea{min-height:110px;resize:vertical}
+
+    .form-note{
+      margin:18px 0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    .submit-btn{width:100%}
+
+    .success{
+      display:none;
+      margin-top:16px;
+      padding:14px 16px;
+      border-radius:14px;
+      color:var(--success);
+      background:#edf7f0;
+      border:1px solid #c7dfcf;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .success.show{display:block}
+
+    .final-card{
+      padding:68px 30px;
+      text-align:center;
+      border-radius:34px;
+      color:#fff;
+      background:linear-gradient(135deg,var(--espresso),#3a2a20);
+      box-shadow:var(--shadow);
+    }
+
+    .final-card h2{
+      max-width:850px;
+      margin:14px auto 16px;
+      font-family:"Playfair Display",serif;
+      font-size:clamp(46px,7vw,78px);
+      line-height:.95;
+    }
+
+    .final-card p{
+      max-width:680px;
+      margin:0 auto 28px;
+      color:rgba(255,255,255,.67);
+      line-height:1.8;
+    }
+
+    footer{
+      padding:34px 0 42px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .footer-wrap{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .footer-wrap strong{color:var(--espresso)}
+
+    .reveal{
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .75s ease,transform .75s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:none;
+    }
+
+    @media(max-width:980px){
+      .nav-links{
+        position:fixed;
+        top:116px;
+        left:18px;
+        right:18px;
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        padding:24px;
+        border:1px solid var(--line);
+        border-radius:24px;
+        background:#fff;
+        box-shadow:var(--shadow);
+        opacity:0;
+        visibility:hidden;
+        transform:translateY(-12px);
+        transition:.25s;
+      }
+
+      .nav-links.open{
+        opacity:1;
+        visibility:visible;
+        transform:none;
+      }
+
+      .nav-links a{padding:10px}
+      .menu-btn{display:flex}
+      .nav > .btn{display:none}
+      .hero{background:#fffdf9}
+      .hero-grid,.split,.rsvp-wrap{grid-template-columns:1fr}
+      .hero-content{text-align:center}
+      .hero-copy{margin:auto}
+      .hero-actions{justify-content:center}
+      .hero-meta{margin-left:auto;margin-right:auto}
+      .hero-visual{min-height:570px}
+      .countdown{grid-template-columns:repeat(4,1fr)}
+      .countdown-intro{grid-column:1/-1;text-align:center}
+      .details-grid{grid-template-columns:1fr 1fr}
+    }
+
+    @media(max-width:650px){
+      .container{width:min(100% - 24px,1180px)}
+      .top-note{font-size:9px}
+      .nav{min-height:70px}
+      .brand-copy strong{font-size:13px}
+      .hero{padding:64px 0 72px}
+      .hero h1{font-size:60px;letter-spacing:-2.5px}
+      .hero h1 span{font-size:.48em}
+      .hero-copy{font-size:16px}
+      .hero-actions{flex-direction:column}
+      .hero-actions a{width:100%}
+      .hero-meta{grid-template-columns:1fr}
+      .hero-visual{min-height:500px}
+      .plate-ring{width:390px;height:390px}
+      .dining-card{width:280px}
+      .dining-card h2{font-size:46px}
+      .label-one{top:45px;right:0}
+      .label-two{bottom:50px;left:0}
+      section{padding:76px 0}
+      .countdown-section{padding-bottom:76px}
+      .countdown{padding:26px 14px;gap:8px}
+      .time-box{padding:12px 4px}
+      .time-box strong{font-size:34px}
+      .details-grid,.deadline-grid{grid-template-columns:1fr}
+      .included-visual{min-height:470px;padding:32px 24px}
+      .included-visual h3{font-size:48px}
+      .price-circle{width:140px;height:140px}
+      .rsvp-copy,.rsvp-form{padding:34px 24px}
+      .rsvp-copy h2{font-size:48px}
+      .form-grid{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      .footer-wrap{flex-direction:column;text-align:center}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-note">
+    RSVP closes 31 August 2026 · Payment deadline 30 September 2026
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="#home">
+          <span class="brand-mark">LD</span>
+          <span class="brand-copy">
+            <strong>Let's Dine</strong>
+            <span>Nico's Birthday Edition</span>
+          </span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#details">Event Details</a>
+          <a href="#included">What's Included</a>
+          <a href="#deadlines">Deadlines</a>
+          <a href="#rsvp">RSVP</a>
+        </div>
+
+        <a class="btn btn-primary" href="#rsvp">Reserve My Seat</a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">An intimate birthday dining experience</span>
+
+          <h1>
+            Let's Dine
+            <span>Nico's Birthday Celebration Edition</span>
+          </h1>
+
+          <p class="hero-copy">
+            You are invited to an elegant evening of dining, conversation, celebration and carefully curated details
+            as Nico marks another special year surrounded by selected guests.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#rsvp">Reserve My Seat <span>→</span></a>
+            <a class="btn btn-outline" href="#details">View Event Details</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-card">
+              <span>Date</span>
+              <strong>23 October 2026</strong>
+            </div>
+
+            <div class="meta-card">
+              <span>Arrival Time</span>
+              <strong>20:00 to 22:45</strong>
+            </div>
+
+            <div class="meta-card">
+              <span>Venue</span>
+              <strong>The Capital Mbombela</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="plate-ring"></div>
+
+          <div class="dining-card">
+            <div class="small">Private Dining Invitation</div>
+            <h2>Let's <span>Dine</span></h2>
+            <div class="date-mark">23</div>
+            <p>
+              October 2026<br>
+              The Capital Mbombela<br>
+              20:00 — 22:45
+            </p>
+          </div>
+
+          <div class="floating-label label-one">Buffet Dinner</div>
+          <div class="floating-label label-two">Nico's Edition</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown-section">
+      <div class="container">
+        <div class="countdown reveal">
+          <div class="countdown-intro">
+            <h3>Our dinner experience begins in</h3>
+            <p>Secure your place before the RSVP and payment deadlines.</p>
+          </div>
+
+          <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
+          <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+          <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="details">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Event information</span>
+          <h2>A beautifully planned evening</h2>
+          <p>
+            Every detail has been thoughtfully considered to create a relaxed and memorable birthday dining experience.
+          </p>
+        </div>
+
+        <div class="details-grid">
+          <article class="detail-card reveal">
+            <div class="icon-box">23</div>
+            <h3>Date</h3>
+            <p>Friday, 23 October 2026. Please save the date and plan your evening around the full dining experience.</p>
+            <span class="detail-tag">Friday evening</span>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="icon-box">20</div>
+            <h3>Arrival</h3>
+            <p>Guests are expected to arrive at 20:00. The evening concludes at approximately 22:45.</p>
+            <span class="detail-tag">20:00 — 22:45</span>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="icon-box">⌖</div>
+            <h3>Venue</h3>
+            <p>The celebration will be hosted at The Capital Mbombela in a refined dining setting.</p>
+            <span class="detail-tag">Mbombela</span>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="icon-box">R</div>
+            <h3>Guest Contribution</h3>
+            <p>Each guest contributes R380, which covers their own buffet meal for the evening.</p>
+            <span class="detail-tag">R380 per guest</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="included-section" id="included">
+      <div class="container split">
+        <div class="included-visual reveal">
+          <div>
+            <span class="section-label" style="color:#d9c6aa">Your contribution</span>
+            <h3>R380 <span>per guest</span></h3>
+            <p>
+              The guest contribution covers the buffet meal. Nico will personally cover the additional hosted touches listed alongside.
+            </p>
+          </div>
+
+          <div class="price-circle">
+            <div>
+              <strong>R380</strong>
+              <span>Buffet Included</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-copy reveal">
+          <span class="section-label">Covered by Nico</span>
+          <h2>Special touches prepared for every guest</h2>
+          <p>
+            Beyond the buffet contribution, Nico will be taking care of selected extras to make the evening feel polished,
+            generous and complete.
+          </p>
+
+          <div class="included-list">
+            <div class="included-item">
+              <span class="included-number">01</span>
+              <div>
+                <strong>Complimentary Arrival Drink</strong>
+                <span>Each guest will receive a complimentary drink on arrival.</span>
+              </div>
+            </div>
+
+            <div class="included-item">
+              <span class="included-number">02</span>
+              <div>
+                <strong>Dining Drinks</strong>
+                <span>A selection of wines, alcoholic beverages and non-alcoholic options will be provided during dinner.</span>
+              </div>
+            </div>
+
+            <div class="included-item">
+              <span class="included-number">03</span>
+              <div>
+                <strong>Dessert</strong>
+                <span>Dessert will be covered as part of Nico's hosted birthday experience.</span>
+              </div>
+            </div>
+
+            <div class="included-item">
+              <span class="included-number">04</span>
+              <div>
+                <strong>Special Table Décor</strong>
+                <span>The dining table will be beautifully styled by a special surprise décor company.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Evening flow</span>
+          <h2>A relaxed dining experience</h2>
+          <p>
+            The evening will move at a comfortable pace, giving guests time to settle in, dine, connect and celebrate.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">20:00</div>
+            <div class="timeline-card">
+              <span>Guest arrival</span>
+              <h3>Welcome & Complimentary Drink</h3>
+              <p>Guests arrive, settle in and enjoy their complimentary arrival drink before dining begins.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">20:30</div>
+            <div class="timeline-card">
+              <span>Dinner service</span>
+              <h3>Buffet & Dining Drinks</h3>
+              <p>The buffet opens, accompanied by the selected beverage options provided for the table.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">21:45</div>
+            <div class="timeline-card">
+              <span>Birthday moment</span>
+              <h3>Celebration & Dessert</h3>
+              <p>Birthday messages, photographs, dessert and special moments with Nico and the invited guests.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">22:45</div>
+            <div class="timeline-card">
+              <span>Closing</span>
+              <h3>Evening Concludes</h3>
+              <p>The formal dining experience comes to a close after a warm and memorable celebration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deadline-section" id="deadlines">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label" style="color:#d9c6aa">Important planning dates</span>
+          <h2 style="color:#fff">Please respond and pay on time</h2>
+          <p style="color:rgba(255,255,255,.66)">
+            These deadlines allow enough time to confirm the booking, final guest count, buffet arrangements and table décor.
+          </p>
+        </div>
+
+        <div class="deadline-grid">
+          <article class="deadline-card reveal">
+            <span>RSVP deadline</span>
+            <h3>31 August 2026</h3>
+            <p>Please confirm whether you will be attending by this date so your place can be included in the final planning.</p>
+          </article>
+
+          <article class="deadline-card reveal">
+            <span>Payment deadline</span>
+            <h3>30 September 2026</h3>
+            <p>The R380 guest contribution must be paid by this date to secure your buffet booking and seat at the table.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <div class="container">
+        <div class="rsvp-wrap reveal">
+          <div class="rsvp-copy">
+            <span class="section-label" style="color:#d9c6aa">RSVP</span>
+            <h2>Will you be joining us?</h2>
+            <p>
+              Please complete the form to confirm your attendance. This front-end version is ready for Supabase connection later.
+            </p>
+
+            <div class="rsvp-point"><span>01</span><span>Confirm your attendance</span></div>
+            <div class="rsvp-point"><span>02</span><span>Provide your contact details</span></div>
+            <div class="rsvp-point"><span>03</span><span>Indicate beverage or dietary preferences</span></div>
+          </div>
+
+          <form class="rsvp-form" id="rsvpForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="firstName">First Name</label>
+                <input id="firstName" name="firstName" type="text" placeholder="Your first name" required>
+              </div>
+
+              <div class="field">
+                <label for="lastName">Last Name</label>
+                <input id="lastName" name="lastName" type="text" placeholder="Your surname" required>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="e.g. 071 234 5678" required>
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="name@example.com">
+              </div>
+
+              <div class="field">
+                <label for="attendance">Will you attend?</label>
+                <select id="attendance" name="attendance" required>
+                  <option value="">Choose an option</option>
+                  <option value="yes">Yes, I will attend</option>
+                  <option value="no">Sorry, I cannot attend</option>
+                  <option value="maybe">I am not sure yet</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="beverage">Beverage Preference</label>
+                <select id="beverage" name="beverage">
+                  <option value="">Choose a preference</option>
+                  <option value="alcoholic">Alcoholic options</option>
+                  <option value="non-alcoholic">Non-alcoholic options</option>
+                  <option value="both">Either option</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="message">Dietary Requirements or Message</label>
+                <textarea id="message" name="message" placeholder="Add allergies, dietary requirements or a message for Nico..."></textarea>
+              </div>
+            </div>
+
+            <p class="form-note">
+              Demo mode: the form currently confirms on screen only. Supabase and payment tracking can be added in the next stage.
+            </p>
+
+            <button class="btn btn-primary submit-btn" type="submit">Submit My RSVP</button>
+            <div class="success" id="successMessage" role="status">
+              Thank you. Your RSVP has been captured in demo mode.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="final-card reveal">
+          <span class="section-label" style="color:#d9c6aa">23 October 2026</span>
+          <h2>Good food, beautiful details and a birthday worth celebrating.</h2>
+          <p>
+            Join Nico for a carefully planned evening at The Capital Mbombela.
+            Please RSVP by 31 August and complete payment by 30 September to secure your place.
+          </p>
+          <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.45)" href="#rsvp">
+            Reserve My Seat
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <strong>Let's Dine — Nico's Birthday Celebration Edition</strong>
+      <span>23 October 2026 · The Capital Mbombela</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    function closeMenu(){
+      navLinks.classList.remove("open");
+      menuBtn.classList.remove("active");
+      menuBtn.setAttribute("aria-expanded","false");
+      document.body.classList.remove("menu-open");
+    }
+
+    menuBtn.addEventListener("click",()=>{
+      const open = navLinks.classList.toggle("open");
+      menuBtn.classList.toggle("active",open);
+      menuBtn.setAttribute("aria-expanded",String(open));
+      document.body.classList.toggle("menu-open",open);
+    });
+
+    navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+
+    const eventDate = new Date("2026-10-23T20:00:00+02:00").getTime();
+
+    function updateCountdown(){
+      const distance = eventDate - Date.now();
+      const values = {
+        days: Math.max(0,Math.floor(distance / 86400000)),
+        hours: Math.max(0,Math.floor((distance % 86400000) / 3600000)),
+        minutes: Math.max(0,Math.floor((distance % 3600000) / 60000)),
+        seconds: Math.max(0,Math.floor((distance % 60000) / 1000))
+      };
+
+      Object.entries(values).forEach(([key,value])=>{
+        document.getElementById(key).textContent = String(value).padStart(2,"0");
+      });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12});
+
+    document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+    const rsvpForm = document.getElementById("rsvpForm");
+    const successMessage = document.getElementById("successMessage");
+
+    rsvpForm.addEventListener("submit",event=>{
+      event.preventDefault();
+      successMessage.classList.add("show");
+      successMessage.scrollIntoView({behavior:"smooth",block:"nearest"});
+      setTimeout(()=>successMessage.classList.remove("show"),7000);
+    });
+  </script>
+</body>
+</html>
